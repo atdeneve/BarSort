@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/search_menu_item"
+        android:icon="@drawable/ic_search_24"
+        android:title="@string/search_menu_item"
+        app:actionViewClass="android.widget.SearchView"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/add_menu_item"
+        android:icon="@drawable/ic_add_24"
+        android:title="@string/add_menu_item"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/main_menu_item"
+        android:title="@string/main_view_menu_item"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/distributor_view_menu_item"
+        android:title="@string/distributor_view_menu_item"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/location_view_menu_item"
+        android:title="@string/location_view_menu_item"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/edit_menu_item"
+        android:icon="@drawable/ic_edit_24"
+        android:title="@string/edit_menu_item"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/delete_menu_item"
+        android:icon="@drawable/ic_delete_24"
+        android:title="@string/delete_menu_item"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/save_menu_item"
+        android:icon="@drawable/ic_save_24"
+        android:title="@string/save_menu_item"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/clear_menu_item"
+        android:icon="@drawable/ic_clear_24"
+        android:title="@string/clear_menu_item"
+        app:showAsAction="ifRoom" />
+</menu>

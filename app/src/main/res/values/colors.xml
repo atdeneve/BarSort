@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="theme_brown">#FF4A3B32</color>
+    <color name="theme_beige">#FFFAF6EE</color>
+    <color name="theme_taupe">#FFA67D58</color>
+
+    <color name="below_par">#FFFFE5E5</color>
+</resources>
