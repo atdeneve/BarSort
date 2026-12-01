@@ -4,8 +4,8 @@
 
      <!-- Menu Titles -->
     <string name="main_menu_title">BarSort</string>
-    <string name="add_menu_title">Add Item</string>
-    <string name="edit_menu_title">Edit Item</string>
+    <string name="edit_item_menu_title">Edit Item</string>
+    <string name="add_item_menu_title">Add Item</string>
 
     <!-- Menu Items -->
     <string name="search_menu_item">Search inventory…</string>
@@ -21,29 +21,30 @@
     <!-- Item View and Recycler View Labels -->
     <string name="name_label">Item name</string>
     <string name="category_label">Category</string>
-    <string name="description_label">Description</string>
     <string name="distributor_label">Distributor</string>
     <string name="location_label">Location</string>
     <string name="unit_label">Unit</string>
     <string name="case_size_label">Case size</string>
+    <string name="current_count_label">Current count</string>
     <string name="par_sunday_label">Par (Sunday)</string>
     <string name="par_wednesday_label">Par (Wednesday)</string>
     <string name="par_unit_label">Par unit</string>
-    <string name="current_count_label">Current count</string>
     <string name="in_cocktail_label">In cocktail</string>
+    <string name="description_label">Description</string>
     <string name="image_label">Item image</string>
 
     <!-- Add Item and Edit Item Labels -->
     <string name="name_hint">Enter name…</string>
     <string name="category_hint">Enter category…</string>
-    <string name="description_hint">Enter description…</string>
     <string name="distributor_hint">Enter distributor…</string>
     <string name="location_hint">Enter location…</string>
     <string name="unit_hint">Enter unit…</string>
     <string name="case_size_hint">Enter case size…</string>
+    <string name="current_count_hint">Enter count…</string>
     <string name="par_sunday_hint">Enter par…</string>
     <string name="par_wednesday_hint">Enter par…</string>
-    <string name="par_unit_hint">Enter par…</string>
-    <string name="current_count_hint">Enter count…</string>
+    <string name="par_unit_hint">Enter par unit…</string>
+    <string name="in_cocktail_hint">In cocktail:</string>
+    <string name="description_hint">Enter description…</string>
     <string name="image_hint">Upload image</string>
 </resources>

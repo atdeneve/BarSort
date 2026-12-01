@@ -16,15 +16,14 @@
         android:fitsSystemWindows="true">
 
         <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/edit_toolbar"
+            android:id="@+id/edit_item_toolbar"
+            style="@style/Widget.BarSort.ToolbarStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            android:theme="?attr/actionBarTheme"
+            android:theme="@style/ThemeOverlay.BarSort.ToolbarTheme"
             app:menu="@menu/menu_activity_main"
-            app:title="@string/edit_menu_title"
-            app:titleTextAppearance="@style/Theme.BarSort.ActionBarText"
-            app:titleTextColor="@color/theme_brown" />
+            app:title="@string/edit_item_menu_title" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -54,7 +53,7 @@
                 app:srcCompat="@drawable/ic_item_image_default" />
 
             <LinearLayout
-                android:id="@+id/text_input_linear_layout"
+                android:id="@+id/edit_text_input_linear_layout"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_marginStart="16dp"
@@ -66,13 +65,12 @@
                 app:layout_constraintTop_toBottomOf="@id/edit_item_image_view">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/name_label"
                     android:paddingBottom="@dimen/text_input_padding"
-                    app:boxStrokeColor="@color/theme_brown"
-                    app:expandedHintEnabled="false"
-                    app:hintTextColor="@color/theme_brown">
+                    app:expandedHintEnabled="false">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/name_text_input"
@@ -85,13 +83,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:hint="@string/category_label"
                     android:paddingBottom="@dimen/text_input_padding"
-                    app:boxStrokeColor="@color/theme_brown"
-                    app:expandedHintEnabled="false"
-                    app:hintTextColor="@color/theme_brown">
+                    app:expandedHintEnabled="false">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/category_text_input"
@@ -103,13 +100,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:hint="@string/distributor_label"
                     android:paddingBottom="@dimen/text_input_padding"
-                    app:boxStrokeColor="@color/theme_brown"
-                    app:expandedHintEnabled="false"
-                    app:hintTextColor="@color/theme_brown">
+                    app:expandedHintEnabled="false">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/distributor_text_input"
@@ -122,13 +118,12 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:hint="@string/location_label"
                     android:paddingBottom="@dimen/text_input_padding"
-                    app:boxStrokeColor="@color/theme_brown"
                     app:expandedHintEnabled="false"
-                    app:hintTextColor="@color/theme_brown"
                     tools:layout_editor_absoluteX="8dp"
                     tools:layout_editor_absoluteY="69dp">
 
@@ -141,46 +136,38 @@
                         android:inputType="text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/unit_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/unit_text_input"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="@string/unit_hint"
+                        android:imeOptions="actionNext"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/unit_text_input_layout"
+                        android:id="@+id/case_size_text_input_layout"
+                        style="@style/Theme.BarSort.TextInputLayoutStyle"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:hint="@string/unit_label"
-                        android:paddingEnd="@dimen/text_input_padding"
-                        android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
-                        app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/unit_text_input"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:hint="@string/unit_hint"
-                            android:imeOptions="actionNext"
-                            android:inputType="number"
-                            android:singleLine="true" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:hint="@string/case_size_label"
-                        android:paddingStart="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
                         app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/unit_text_input_layout"
+                        app:layout_constraintEnd_toStartOf="@+id/current_count_text_input_layout"
+                        app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -189,9 +176,35 @@
                             android:layout_height="match_parent"
                             android:hint="@string/case_size_hint"
                             android:imeOptions="actionNext"
-                            android:inputType="number"
+                            android:inputType="number|numberDecimal"
+                            android:singleLine="true" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/current_count_text_input_layout"
+                        style="@style/Theme.BarSort.TextInputLayoutStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/current_count_label"
+                        android:paddingStart="@dimen/text_input_padding"
+                        android:paddingBottom="@dimen/text_input_padding"
+                        app:expandedHintEnabled="false"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/case_size_text_input_layout"
+                        app:layout_constraintTop_toTopOf="@id/case_size_text_input_layout">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/current_count_text_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:hint="@string/current_count_hint"
+                            android:imeOptions="actionNext"
+                            android:inputType="number|numberDecimal"
                             android:singleLine="true" />
                     </com.google.android.material.textfield.TextInputLayout>
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -200,15 +213,15 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/par_sunday_text_input_layout"
+                        style="@style/Theme.BarSort.TextInputLayoutStyle"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:hint="@string/par_sunday_label"
                         android:paddingEnd="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
                         app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
                         app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/par_wednesday_text_input_layout"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
@@ -217,18 +230,20 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:hint="@string/par_sunday_hint"
+                            android:imeOptions="actionNext"
+                            android:inputType="number|numberDecimal"
                             android:singleLine="true" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/par_wednesday_text_input_layout"
+                        style="@style/Theme.BarSort.TextInputLayoutStyle"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:hint="@string/par_wednesday_label"
                         android:paddingStart="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
                         app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/par_sunday_text_input_layout"
@@ -239,67 +254,37 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:hint="@string/par_wednesday_hint"
-                            android:singleLine="true" />
-                    </com.google.android.material.textfield.TextInputLayout>
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/par_unit_text_input_layout"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/par_unit_label"
-                        android:paddingEnd="@dimen/text_input_padding"
-                        android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
-                        app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/par_unit_text_input"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:hint="@string/par_unit_hint"
-                            android:singleLine="true" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/current_count_label"
-                        android:paddingStart="@dimen/text_input_padding"
-                        android:paddingBottom="@dimen/text_input_padding"
-                        app:boxStrokeColor="@color/theme_brown"
-                        app:expandedHintEnabled="false"
-                        app:hintTextColor="@color/theme_brown"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/par_unit_text_input_layout"
-                        app:layout_constraintTop_toTopOf="parent">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/current_count_text_unit"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:hint="@string/current_count_hint"
+                            android:imeOptions="actionNext"
+                            android:inputType="number|numberDecimal"
                             android:singleLine="true" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/par_unit_label"
+                    android:paddingEnd="@dimen/text_input_padding"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/par_unit_text_input"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="@string/par_unit_hint"
+                        android:imeOptions="actionNext"
+                        android:inputType="text" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Theme.BarSort.TextInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:hint="@string/description_label"
                     android:paddingBottom="@dimen/text_input_padding"
-                    app:boxStrokeColor="@color/theme_brown"
-                    app:expandedHintEnabled="false"
-                    app:hintTextColor="@color/theme_brown">
+                    app:expandedHintEnabled="false">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/description_text_input"
@@ -327,7 +312,7 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_input_linear_layout"
+                app:layout_constraintTop_toBottomOf="@+id/edit_text_input_linear_layout"
                 app:layout_constraintVertical_bias="0.0" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

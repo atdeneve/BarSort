@@ -7,10 +7,29 @@
 
     <style name="Theme.BarSort" parent="Base.Theme.BarSort" />
 
-    <!-- Customize toolbar text (excluding color) -->
-    <style name="Theme.BarSort.ActionBarText" parent="Base.Theme.BarSort">
+    <!-- Matches the Menu's search icon and overflow menu icon colors to the theme -->
+    <style name="ThemeOverlay.BarSort.ToolbarTheme" parent="ThemeOverlay.Material3.Toolbar.Surface">
+        <item name="colorControlNormal">@color/theme_brown</item>
+    </style>
+
+    <!-- Alters the appearance of the toolbar text -->
+    <style name="Widget.BarSort.ToolbarStyle" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/Theme.BarSort.ToolbarTitle</item>
+        <item name="titleTextColor">@color/theme_brown</item>
+    </style>
+
+    <style name="Theme.BarSort.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
         <item name="fontFamily">sans-serif-smallcaps</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <!-- Alters the appearance of the text input boxes -->
+    <!-- Needs to be manually set in layout XML, using the style attributes box doesn't work -->
+    <style name="Theme.BarSort.TextInputLayoutStyle" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/theme_brown</item>
+        <item name="cursorColor">@color/theme_brown</item>
+        <item name="hintTextColor">@color/theme_brown</item>
+    </style>
+
 </resources>

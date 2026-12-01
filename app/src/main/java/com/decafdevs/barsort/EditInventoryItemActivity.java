@@ -1,29 +1,39 @@
 package com.decafdevs.barsort;
 
-import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.decafdevs.barsort.databinding.ActivityEditInventoryItemBinding;
+import com.decafdevs.barsort.inventory.InventoryItem;
+import com.decafdevs.barsort.inventory.InventoryItemDatabase;
+import com.decafdevs.barsort.util.ActivityUtil;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-// Use this for both add and edit, just change the title
+import java.text.DecimalFormat;
 
 public class EditInventoryItemActivity extends AppCompatActivity {
-    private final static int[] menuItemIds = {
+    private final static int ADD_ITEM_MODE_ID = -1;
+    private final static int[] MENU_ITEM_IDS = {
         R.id.save_menu_item,
         R.id.clear_menu_item,
     };
 
     private ActivityEditInventoryItemBinding binding;
+
+    private int itemId;
+    private boolean useAddItemMode;
+    private InventoryItem inventoryItem;
+    private InventoryItemDatabase database;
+
+    /* ==============================
+        ANDROID LIFE CYCLE FUNCTIONS
+       ============================== */
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,22 +42,36 @@ public class EditInventoryItemActivity extends AppCompatActivity {
         binding = ActivityEditInventoryItemBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Set the toolbar, enable back button, and call onPrepareOptionsMenu
-        setSupportActionBar(binding.editToolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);  // Enable back button
-        getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_arrow_back_24);
+        // Set up the toolbar & fix the UI
+        setSupportActionBar(binding.editItemToolbar);
+        ActivityUtil.enableToolbarBackButton(this);
         invalidateOptionsMenu();
+        ActivityUtil.fixNestedScrollViewInsets(binding.editItemNestedScrollView);
 
-        // Utilizes nested scroll view to shift everything "up" when keyboard is opened
-        ViewCompat.setOnApplyWindowInsetsListener(binding.editItemNestedScrollView,
-                (v, insets) -> {
-                    Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                    Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+        // Ensure a popup is shown if the back button on the navigation toolbar is pressed
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showClearFormPopup();
+            }
+        });
 
-                    // Keep top padding the same, adjust the bottom
-                    v.setPadding(systemBars.left, v.getPaddingTop(), systemBars.right, ime.bottom);
-                    return insets;
-                });
+        // Get the item ID and determine if we need to use add item mode
+        itemId = getIntent().getIntExtra("itemId", ADD_ITEM_MODE_ID);
+        useAddItemMode = (itemId == ADD_ITEM_MODE_ID);
+        // Receiving the default value means no item ID was sent. Hence, we use add item mode.
+
+        database = InventoryItemDatabase.getInstance(getApplicationContext());
+
+        if (useAddItemMode) {
+            // Change the menu title if needed
+            binding.editItemToolbar.setTitle(R.string.add_item_menu_title);
+            // Initialize the item to def
+        } else {
+            inventoryItem = database.inventoryItemDao().getItemByID(itemId);
+            loadInventoryItem();
+        }
+
     }
 
     /* ================
@@ -62,34 +86,20 @@ public class EditInventoryItemActivity extends AppCompatActivity {
 
     @Override
     public boolean onPrepareOptionsMenu (Menu menu) {
-        // Hide all menu items
-        for (int i = 0; i < menu.size(); i++)
-            menu.getItem(i).setVisible(false);
-
-        // Enable only the ones we want
-        for (int menuItemId : menuItemIds)
-            if (menu.findItem(menuItemId) != null)
-                menu.findItem(menuItemId).setVisible(true);
-
+        ActivityUtil.resetMenuItems(menu, MENU_ITEM_IDS);
         return super.onPrepareOptionsMenu(menu);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem menuItem) {
-        // Need to change the theme of popups
-        // Possibly add a way to check for changes - if none detected, popups won't show
         if (menuItem.getItemId() == android.R.id.home) {
-            showDiscardChangesPopup();
+            showExitFormPopup();
             return true;
-        }
-
-        else if (menuItem.getItemId() == R.id.save_menu_item) {
+        } else if (menuItem.getItemId() == R.id.save_menu_item) {
             saveInventoryItem();
             this.finish();
             return true;
-        }
-
-        else if (menuItem.getItemId() == R.id.clear_menu_item) {
+        } else if (menuItem.getItemId() == R.id.clear_menu_item) {
             showClearFormPopup();
             return true;
         }
@@ -97,13 +107,14 @@ public class EditInventoryItemActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(menuItem);
     }
 
-    /* ==================
-        HELPER FUNCTIONS
-       ================== */
+    /* =======================
+        HELPER FUNCTIONS (UI)
+       ======================= */
 
-    public void showDiscardChangesPopup() {
+    // Shows a popup confirming exiting the form
+    private void showExitFormPopup() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Discard changes?")
+                .setTitle("Exit item form")
                 .setMessage("Are you sure you want to discard your changes?")
                 .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
@@ -120,18 +131,15 @@ public class EditInventoryItemActivity extends AppCompatActivity {
                 .show();
     }
 
-    private void saveInventoryItem() {
-
-    }
-
-    public void showClearFormPopup() {
+    // Shows a popup confirming clearing the form
+    private void showClearFormPopup() {
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Clear item form?")
-                .setMessage("Are you sure you want to clear the form?")
+                .setTitle("Clear item form")
+                .setMessage("Are you sure you want to clear the item form?")
                 .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
-                        clearForm();
+                        finish();
                     }
                 })
                 .setNegativeButton("No", new DialogInterface.OnClickListener() {
@@ -141,6 +149,34 @@ public class EditInventoryItemActivity extends AppCompatActivity {
                     }
                 })
                 .show();
+    }
+
+    /* ==================
+        HELPER FUNCTIONS
+       ================== */
+
+    private void loadInventoryItem() {
+        // Need to figure out how to store and load an image
+
+        binding.nameTextInput.setText(inventoryItem.getItemName());
+        binding.categoryTextInput.setText(inventoryItem.getItemCategory());
+        binding.distributorTextInput.setText(inventoryItem.getItemDistributor());
+        binding.locationTextInput.setText(inventoryItem.getItemLocation());
+        binding.unitTextInput.setText(inventoryItem.getItemUnit());
+
+        // Only formats with decimal places if needed
+        DecimalFormat decFormat = new DecimalFormat("#.##");
+        binding.caseSizeTextInput.setText(decFormat.format(inventoryItem.getItemCaseSize()));
+        binding.currentCountTextInput.setText(decFormat.format(inventoryItem.getItemCurrentCount()));
+        binding.parSundayTextInput.setText(decFormat.format(inventoryItem.getItemParSunday()));
+        binding.parWednesdayTextInput.setText(decFormat.format(inventoryItem.getItemParWednesday()));
+
+        binding.parUnitTextInput.setText(inventoryItem.getItemParUnit());
+        binding.descriptionTextInput.setText(inventoryItem.getItemDescription());
+    }
+
+    private void saveInventoryItem() {
+
     }
 
     private void clearForm() {

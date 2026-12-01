@@ -5,14 +5,11 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 @Entity
 public class InventoryItem {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name="id")
-    private int itemID;
+    private int itemId;
 
     @NonNull
     @ColumnInfo(name="name")
@@ -27,6 +24,8 @@ public class InventoryItem {
     private String itemUnit;
     @ColumnInfo(name="caseSize")
     private int itemCaseSize;
+    @ColumnInfo(name="currentCount")
+    private double itemCurrentCount;
     @ColumnInfo(name="parSunday")
     private double itemParSunday;
     @ColumnInfo(name="parWednesday")
@@ -35,22 +34,12 @@ public class InventoryItem {
     private String itemParUnit;
     @ColumnInfo(name="inCocktail")
     private boolean itemInCocktail;
-    @ColumnInfo(name="currentCount")
-    private double itemCurrentCount;
-    @ColumnInfo(name="image")
-    private String itemImage;
     @ColumnInfo(name="description")
     private String itemDescription;
+    @ColumnInfo(name="image")
+    private String itemImage;
 
-    // I removed the mustOrder property because I got errors for not having a this.x = x setter method.
-    // We can just use the mustOrder() method. I don't think it's necessary to have in the database.
-//    @ColumnInfo(name="mustOrder")
-//    private boolean mustOrder;
-
-
-    // itemId doesn't need to be in constructor unless we're manually creating it
     public InventoryItem(
-            int itemID,
             String itemName,
             String itemCategory,
             String itemDistributor,
@@ -62,26 +51,27 @@ public class InventoryItem {
             String itemParUnit,
             double itemCurrentCount,
             boolean itemInCocktail,
-            String itemImage,
-            String itemDescription
-    ) {
-        this.itemID = itemID;
+            String itemDescription,
+            String itemImage
+    ){
+        this.itemId = 0;    // Auto generated, first will actually be 1
         this.itemName = itemName;
         this.itemCategory = itemCategory;
         this.itemDistributor = itemDistributor;
         this.itemLocation = itemLocation;
         this.itemUnit = itemUnit;
         this.itemCaseSize = itemCaseSize;
+        this.itemCurrentCount = itemCurrentCount;
         this.itemParSunday = itemParSunday;
         this.itemParWednesday = itemParWednesday;
         this.itemParUnit = itemParUnit;
-        this.itemCurrentCount = itemCurrentCount;
         this.itemInCocktail = itemInCocktail;
-        this.itemImage = itemImage;
         this.itemDescription = itemDescription;
+        this.itemImage = itemImage;
     }
 
-    public int getItemID() { return itemID; }
+    public int getItemId() { return itemId; }
+    public void setItemId(int itemId) { this.itemId = itemId; }
 
     public String getItemName() { return itemName; }
     public void setItemName(String itemName) { this.itemName = itemName; }
@@ -101,6 +91,9 @@ public class InventoryItem {
     public int getItemCaseSize() { return itemCaseSize; }
     public void setItemCaseSize(int itemCaseSize) { this.itemCaseSize = itemCaseSize; }
 
+    public double getItemCurrentCount() { return itemCurrentCount; }
+    public void setItemCurrentCount(double itemCurrentCount) { this.itemCurrentCount = itemCurrentCount; }
+
     public double getItemParSunday() { return itemParSunday; }
     public void setItemParSunday(double itemParSunday) { this.itemParSunday = itemParSunday; }
 
@@ -109,9 +102,6 @@ public class InventoryItem {
 
     public String getItemParUnit() { return itemParUnit; }
     public void setItemParUnit(String itemParUnit) { this.itemParUnit = itemParUnit; }
-
-    public double getItemCurrentCount() { return itemCurrentCount; }
-    public void setItemCurrentCount(double itemCurrentCount) { this.itemCurrentCount = itemCurrentCount; }
 
     public boolean isItemInCocktail() { return itemInCocktail; }
     public void setItemInCocktail(boolean itemInCocktail) { this.itemInCocktail = itemInCocktail; }
@@ -134,36 +124,19 @@ public class InventoryItem {
     @Override
     public String toString() {
         return "Inventory Item{\n" +
-                "itemID=' " + itemID + "\n' " +
+                "itemId=' " + itemId + "\n' " +
                 ", itemName=' " + itemName + "\n'" +
                 ", itemCategory=' " + itemCategory + "\n'" +
                 ", itemDistributor=' " + itemDistributor + "\n'" +
                 ", itemLocation=' " + itemLocation + "\n'" +
                 ", itemUnit =' " + itemUnit + "\n'" +
                 ", itemCaseSize =' " + itemCaseSize + "\n'" +
+                ", itemCurrentCount =' " + itemCurrentCount + "\n'" +
                 ", itemParSunday =' " + itemParSunday + "\n'" +
                 ", itemParWednesday =' " + itemParWednesday + "\n'" +
                 ", itemParUnit =' " + itemParUnit + "\n'" +
-                ", itemCurrentCount =' " + itemCurrentCount + "\n'" +
                 ", itemInCocktail =' " + itemInCocktail + "\n'" +
-                ", itemImage =' " + itemImage + "\n'" +
-                ", itemDescription =' " + itemDescription + "\n'}";
-    }
-
-    public InventoryItem(JSONObject obj) throws JSONException {
-        itemID = obj.getInt("id");
-        itemName = obj.getString("name");
-        itemCategory = obj.getString("category");
-        itemDistributor = obj.getString("distributor");
-        itemLocation = obj.isNull("location") ? "" : obj.getString("location");
-        itemUnit = obj.isNull("unit") ? "" : obj.getString("unit");
-        itemCaseSize = obj.optInt("case_size", 0);
-        itemParSunday = obj.optDouble("par_sunday", 0);
-        itemParWednesday = obj.optDouble("par_wednesday", 0);
-        itemParUnit = obj.isNull("par_unit") ? "" : obj.getString("par_unit");
-        itemCurrentCount = obj.getDouble("current_count");
-        itemInCocktail = obj.getInt("in_cocktail") == 1;
-        itemImage = obj.isNull("image") ? "" : obj.getString("image");
-        itemDescription = obj.isNull("description") ? "" : obj.getString("description");
+                ", itemDescription =' " + itemDescription + "\n'" +
+                ", itemImage =' " + itemImage + "\n'}";
     }
 }

@@ -11,7 +11,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.decafdevs.barsort.databinding.ActivityDistributorViewBinding;
+import com.decafdevs.barsort.databinding.ActivityMainBinding;
 import com.decafdevs.barsort.util.ActivityUtil;
+import com.google.android.material.snackbar.Snackbar;
 
 public class DistributorViewActivity extends AppCompatActivity {
     private final static int[] menuItemIds = {
@@ -23,15 +25,20 @@ public class DistributorViewActivity extends AppCompatActivity {
 
     private ActivityDistributorViewBinding binding;
 
+    /* ==============================
+        ANDROID LIFE CYCLE FUNCTIONS
+       ============================== */
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_distributor_view);
+        binding = ActivityDistributorViewBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        // Set the toolbar and tell Android to run the local onPrepareOptionsMenu
+        // Set the toolbar, enable back button, and call onPrepareOptionsMenu
         setSupportActionBar(binding.distributorToolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);  // Enable back button
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_arrow_back_24);
         invalidateOptionsMenu();
 
@@ -49,7 +56,6 @@ public class DistributorViewActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Note: View binding doesn't apply to the menu
         getMenuInflater().inflate(R.menu.menu_activity_main, menu);
         return super.onCreateOptionsMenu(menu);
     }
@@ -58,8 +64,7 @@ public class DistributorViewActivity extends AppCompatActivity {
     public boolean onPrepareOptionsMenu(Menu menu) {
         // Hide all menu items
         for (int i = 0; i < menu.size(); i++)
-            if (menu.getItem(i) != null)
-                menu.getItem(i).setVisible(false);
+            menu.getItem(i).setVisible(false);
 
         // Enable only the ones we want
         for (int menuItemId : menuItemIds)
@@ -74,12 +79,16 @@ public class DistributorViewActivity extends AppCompatActivity {
         if (item.getItemId() == R.id.search_menu_item) {
             // To be determined
             return true;
-        } else if (item.getItemId() == R.id.add_menu_item)
+        } else if (item.getItemId() == R.id.add_menu_item) {
             ActivityUtil.openActivity(this, AddInventoryItemActivity.class);
-        else if (item.getItemId() == R.id.main_menu_item)
+            return true;
+        } else if (item.getItemId() == R.id.main_menu_item) {
             ActivityUtil.openActivity(this, MainActivity.class);
-        else if (item.getItemId() == R.id.location_view_menu_item)
+            return true;
+        } else if (item.getItemId() == R.id.location_view_menu_item) {
             ActivityUtil.openActivity(this, LocationViewActivity.class);
+            return true;
+        }
 
         return super.onOptionsItemSelected(item);
     }
