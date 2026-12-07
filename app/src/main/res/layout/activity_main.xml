@@ -12,10 +12,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/theme_taupe"
-        android:fitsSystemWindows="true">
+        android:fitsSystemWindows="true"
+        app:liftOnScrollColor="@color/theme_taupe">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/main_toolbar"
+            android:theme="@style/ThemeOverlay.BarSort.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
@@ -24,11 +26,14 @@
             app:titleTextAppearance="@style/Theme.BarSort.ToolbarTitle"
             app:titleTextColor="@color/theme_brown" />
 
-        <Switch
-            android:id="@+id/switch1"
+        <include
+            android:id="@+id/main_toolbar_switch"
+            layout="@layout/par_day_switch"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Switch" />
+            android:layout_gravity="start"
+            android:layout_marginStart="@dimen/toolbar_switch_margin"
+            android:layout_marginBottom="@dimen/toolbar_switch_margin" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

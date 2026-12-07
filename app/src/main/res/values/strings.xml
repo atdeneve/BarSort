@@ -2,13 +2,18 @@
     <string name="app_name">BarSort</string>
     <string name="text_view_default">[Text preview]</string>
 
-     <!-- Menu Titles -->
+     <!-- Toolbar Menu Titles -->
     <string name="main_menu_title">BarSort</string>
     <string name="edit_item_menu_title">Edit Item</string>
     <string name="add_item_menu_title">Add Item</string>
+    <string name="view_item_menu_title">View Item</string>
 
-    <!-- Menu Items -->
-    <string name="search_menu_item">Search inventory…</string>
+    <!-- Toolbar Par Switch Labels -->
+    <string name="sunday_switch_label">SUN</string>
+    <string name="wednesday_switch_label">WED</string>
+
+    <!-- Toolbar Menu Items -->
+    <string name="search_menu_item">Search</string>
     <string name="add_menu_item">Add item</string>
     <string name="main_view_menu_item">View by item</string>
     <string name="distributor_view_menu_item">View by distributor</string>
@@ -18,33 +23,54 @@
     <string name="clear_menu_item">Clear</string>
     <string name="save_menu_item">Save</string>
 
+    <!-- Toolbar Search Hint -->
+    <string name="search_hint">Search by name or category…</string>
+
     <!-- Item View and Recycler View Labels -->
     <string name="name_label">Item name</string>
     <string name="category_label">Category</string>
     <string name="distributor_label">Distributor</string>
     <string name="location_label">Location</string>
-    <string name="unit_label">Unit</string>
     <string name="case_size_label">Case size</string>
+    <string name="case_unit_label">Case unit</string>
     <string name="current_count_label">Current count</string>
+    <string name="par_unit_label">Par unit</string>
     <string name="par_sunday_label">Par (Sunday)</string>
     <string name="par_wednesday_label">Par (Wednesday)</string>
-    <string name="par_unit_label">Par unit</string>
-    <string name="in_cocktail_label">In cocktail</string>
     <string name="description_label">Description</string>
-    <string name="image_label">Item image</string>
+    <string name="in_cocktail_label">In cocktail</string>
+    <string name="yes_radio_button">Yes</string>
+    <string name="no_radio_button">No</string>
+    <string name="in_cocktail_true">Yes</string>
+    <string name="in_cocktail_false">No</string>
 
     <!-- Add Item and Edit Item Labels -->
     <string name="name_hint">Enter name…</string>
     <string name="category_hint">Enter category…</string>
     <string name="distributor_hint">Enter distributor…</string>
     <string name="location_hint">Enter location…</string>
-    <string name="unit_hint">Enter unit…</string>
     <string name="case_size_hint">Enter case size…</string>
+    <string name="case_unit_hint">Enter case unit…</string>
     <string name="current_count_hint">Enter count…</string>
+    <string name="par_unit_hint">Enter par unit…</string>
     <string name="par_sunday_hint">Enter par…</string>
     <string name="par_wednesday_hint">Enter par…</string>
-    <string name="par_unit_hint">Enter par unit…</string>
-    <string name="in_cocktail_hint">In cocktail:</string>
     <string name="description_hint">Enter description…</string>
     <string name="image_hint">Upload image</string>
+
+    <!-- Alert dialogs -->
+    <string name="exit_form_dialog_title">Exit item form</string>
+    <string name="exit_form_dialog_message">Are you sure you want to discard your changes?</string>
+    <string name="clear_form_dialog_title">Clear item form</string>
+    <string name="clear_form_dialog_message">Are you sure you want to clear the item form?</string>
+    <string name="name_exception_dialog_title">Blank name field</string>
+    <string name="name_exception_dialog_message">Item cannot save without a name</string>
+    <string name="delete_item_dialog_title">Delete item</string>
+    <string name="delete_item_dialog_message">Are you sure you want to delete the item?</string>
+    <string name="dialog_button_positive">Yes</string>
+    <string name="dialog_button_negative">No</string>
+    <string name="dialog_button_neutral">OK</string>
+
+    <!-- Select image dialog -->
+    <string name="select_image_label">Select image</string>
 </resources>

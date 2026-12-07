@@ -2,52 +2,49 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-
-
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.AppBarLayout
-
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/theme_taupe"
-        android:fitsSystemWindows="true">
+        android:fitsSystemWindows="true"
+        app:liftOnScrollColor="@color/theme_taupe">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/view_item_toolbar"
+            style="@style/Widget.BarSort.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            android:theme="?attr/actionBarTheme"
+            android:theme="@style/ThemeOverlay.BarSort.Toolbar"
             app:menu="@menu/menu_activity_main"
-            app:title="@string/main_menu_title"
-            app:titleTextAppearance="@style/Theme.BarSort.ToolbarTitle"
-            app:titleTextColor="@color/theme_brown" />
+            app:title="@string/view_item_menu_title" />
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/view_item_nested_scroll_view"
         android:layout_width="match_parent"
-
-
         android:layout_height="match_parent"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            tools:context=".AddInventoryItemActivity">
+            android:layout_height="wrap_content"
+            tools:context=".ViewInventoryItemActivity">
 
             <ImageView
                 android:id="@+id/view_item_image_view"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/image_large_height"
+                android:layout_height="@dimen/item_view_image_height"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
+                android:layout_marginBottom="8dp"
                 android:cropToPadding="false"
+                app:layout_constraintBottom_toTopOf="@+id/view_item_linear_layout"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -56,55 +53,202 @@
             <LinearLayout
                 android:id="@+id/view_item_linear_layout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="16dp"
+                android:layout_marginBottom="16dp"
                 android:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view_item_image_view">
 
-                <TextView
-                    android:id="@+id/name_view_item_text_view"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/name_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                    android:hint="@string/name_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
 
-                <TextView
-                    android:id="@+id/description_view_item_text_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/name_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
 
-                <TextView
-                    android:id="@+id/location_view_item_text_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                <TextView
-                    android:id="@+id/distributor_view_item_text_view"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/category_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                    android:hint="@string/category_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
 
-                <TextView
-                    android:id="@+id/count_view_item_text_view"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/category_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
 
-                <TextView
-                    android:id="@+id/par_view_item_text_view"
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/distributor_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/text_view_default" />
+                    android:hint="@string/distributor_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/distributor_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/location_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/location_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/location_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/case_size_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/case_size_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/case_size_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/current_count_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/current_count_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/current_count_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/par_sunday_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/par_sunday_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/par_sunday_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/par_wednesday_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/par_wednesday_label"
+                    android:paddingStart="@dimen/text_input_padding"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/par_wednesday_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/description_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/description_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/description_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/in_cocktail_text_view_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/in_cocktail_label"
+                    android:paddingBottom="@dimen/text_input_padding"
+                    app:expandedHintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/in_cocktail_text_view"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        style="@style/Widget.BarSort.TextInputEditText.ReadOnly"
+                        android:hint="@string/text_view_default" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
     </androidx.core.widget.NestedScrollView>
-
-
+    
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

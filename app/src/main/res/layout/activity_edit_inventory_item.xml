@@ -2,26 +2,26 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-
-
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:textAlignment="textEnd">
 
     <com.google.android.material.appbar.AppBarLayout
 
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/theme_taupe"
-        android:fitsSystemWindows="true">
+        android:fitsSystemWindows="true"
+        app:liftOnScrollColor="@color/theme_taupe">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/edit_item_toolbar"
-            style="@style/Widget.BarSort.ToolbarStyle"
+            style="@style/Widget.BarSort.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            android:theme="@style/ThemeOverlay.BarSort.ToolbarTheme"
+            android:theme="@style/ThemeOverlay.BarSort.Toolbar"
             app:menu="@menu/menu_activity_main"
             app:title="@string/edit_item_menu_title" />
     </com.google.android.material.appbar.AppBarLayout>
@@ -29,9 +29,7 @@
     <androidx.core.widget.NestedScrollView
         android:id="@+id/edit_item_nested_scroll_view"
         android:layout_width="match_parent"
-
-
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -42,30 +40,34 @@
             <ImageView
                 android:id="@+id/edit_item_image_view"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/image_large_height"
+                android:layout_height="@dimen/item_view_image_height"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="16dp"
+                android:layout_marginBottom="8dp"
                 android:cropToPadding="false"
+                app:layout_constraintBottom_toTopOf="@+id/edit_item_linear_layout"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:srcCompat="@drawable/ic_item_image_default" />
 
             <LinearLayout
-                android:id="@+id/edit_text_input_linear_layout"
+                android:id="@+id/edit_item_linear_layout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="16dp"
                 android:orientation="vertical"
+                app:layout_constraintBottom_toTopOf="@+id/in_cocktail_constraint_layout"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/edit_item_image_view">
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:id="@+id/name_text_input_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/name_label"
@@ -83,7 +85,8 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:id="@+id/category_text_input_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/category_label"
@@ -100,7 +103,8 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:id="@+id/distributor_text_input_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/distributor_label"
@@ -118,7 +122,8 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:id="@+id/location_text_input_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/location_label"
@@ -136,44 +141,28 @@
                         android:inputType="text" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/unit_label"
-                    android:paddingBottom="@dimen/text_input_padding"
-                    app:expandedHintEnabled="false">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/unit_text_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:hint="@string/unit_hint"
-                        android:imeOptions="actionNext"
-                        android:inputType="text" />
-                </com.google.android.material.textfield.TextInputLayout>
-
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/case_size_text_input_layout"
-                        style="@style/Theme.BarSort.TextInputLayoutStyle"
+                        style="@style/Widget.BarSort.TextInputLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:hint="@string/case_size_label"
+                        android:paddingEnd="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
                         app:expandedHintEnabled="false"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toStartOf="@+id/current_count_text_input_layout"
+                        app:layout_constraintEnd_toStartOf="@+id/case_unit_text_input_layout"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/case_size_text_input"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:hint="@string/case_size_hint"
                             android:imeOptions="actionNext"
                             android:inputType="number|numberDecimal"
@@ -182,11 +171,11 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/current_count_text_input_layout"
-                        style="@style/Theme.BarSort.TextInputLayoutStyle"
+                        android:id="@+id/case_unit_text_input_layout"
+                        style="@style/Widget.BarSort.TextInputLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:hint="@string/current_count_label"
+                        android:hint="@string/case_unit_label"
                         android:paddingStart="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
                         app:expandedHintEnabled="false"
@@ -196,12 +185,12 @@
                         app:layout_constraintTop_toTopOf="@id/case_size_text_input_layout">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/current_count_text_input"
+                            android:id="@+id/case_unit_text_input"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:hint="@string/current_count_hint"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/case_unit_hint"
                             android:imeOptions="actionNext"
-                            android:inputType="number|numberDecimal"
+                            android:inputType="text"
                             android:singleLine="true" />
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -209,11 +198,64 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/current_count_text_input_layout"
+                        style="@style/Widget.BarSort.TextInputLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/current_count_label"
+                        android:paddingEnd="@dimen/text_input_padding"
+                        android:paddingBottom="@dimen/text_input_padding"
+                        app:expandedHintEnabled="false"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/par_unit_text_input_layout"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/current_count_text_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/current_count_label"
+                            android:imeOptions="actionNext"
+                            android:inputType="number|numberDecimal" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/par_unit_text_input_layout"
+                        style="@style/Widget.BarSort.TextInputLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/par_unit_label"
+                        android:paddingStart="@dimen/text_input_padding"
+                        android:paddingBottom="@dimen/text_input_padding"
+                        app:expandedHintEnabled="false"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/current_count_text_input_layout"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/par_unit_text_input"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/par_unit_hint"
+                            android:imeOptions="actionNext"
+                            android:inputType="text" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/par_sunday_text_input_layout"
-                        style="@style/Theme.BarSort.TextInputLayoutStyle"
+                        style="@style/Widget.BarSort.TextInputLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:hint="@string/par_sunday_label"
@@ -228,7 +270,7 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/par_sunday_text_input"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:hint="@string/par_sunday_hint"
                             android:imeOptions="actionNext"
                             android:inputType="number|numberDecimal"
@@ -237,9 +279,9 @@
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/par_wednesday_text_input_layout"
-                        style="@style/Theme.BarSort.TextInputLayoutStyle"
+                        style="@style/Widget.BarSort.TextInputLayout"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:hint="@string/par_wednesday_label"
                         android:paddingStart="@dimen/text_input_padding"
                         android:paddingBottom="@dimen/text_input_padding"
@@ -252,7 +294,7 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/par_wednesday_text_input"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:hint="@string/par_wednesday_hint"
                             android:imeOptions="actionNext"
                             android:inputType="number|numberDecimal"
@@ -261,27 +303,10 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
+                    android:id="@+id/description_text_input_layout"
+                    style="@style/Widget.BarSort.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/par_unit_label"
-                    android:paddingEnd="@dimen/text_input_padding"
-                    android:paddingBottom="@dimen/text_input_padding"
-                    app:expandedHintEnabled="false">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/par_unit_text_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:hint="@string/par_unit_hint"
-                        android:imeOptions="actionNext"
-                        android:inputType="text" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Theme.BarSort.TextInputLayoutStyle"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:hint="@string/description_label"
                     android:paddingBottom="@dimen/text_input_padding"
                     app:expandedHintEnabled="false">
@@ -291,28 +316,81 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/description_hint"
-                        android:imeOptions="actionNext"
                         android:inputType="text" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/in_cocktail_constraint_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                app:layout_constraintBottom_toTopOf="@+id/upload_image_button"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/edit_item_linear_layout">
+
+                <TextView
+                    android:id="@+id/edit_item_in_cocktail_text_view"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="32dp"
+                    android:text="@string/in_cocktail_label"
+                    android:textSize="@dimen/radio_group_label_text_size"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/in_cocktail_radio_group"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <RadioGroup
+                    android:id="@+id/in_cocktail_radio_group"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="32dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/edit_item_in_cocktail_text_view"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <RadioButton
+                        android:id="@+id/in_cocktail_yes_radio_button"
+                        style="@style/Widget.BarSort.RadioButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/radio_button_padding"
+                        android:paddingEnd="@dimen/radio_button_margin"
+                        android:text="@string/dialog_button_positive" />
+
+                    <RadioButton
+                        android:id="@+id/in_cocktail_no_radio_button"
+                        style="@style/Widget.BarSort.RadioButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/radio_button_margin"
+                        android:paddingStart="@dimen/radio_button_padding"
+                        android:text="@string/no_radio_button" />
+                </RadioGroup>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
             <Button
-                android:id="@+id/image_edit_item_button"
+                android:id="@+id/upload_image_button"
+                style="@style/Widget.BarSort.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/text_input_padding"
                 android:layout_marginBottom="16dp"
-                android:backgroundTint="@color/theme_taupe"
                 android:text="@string/image_hint"
-                android:textColor="@color/theme_brown"
                 app:icon="@drawable/ic_image_24"
-                app:iconTint="@color/theme_brown"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/edit_text_input_linear_layout"
+                app:layout_constraintTop_toBottomOf="@id/in_cocktail_constraint_layout"
                 app:layout_constraintVertical_bias="0.0" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

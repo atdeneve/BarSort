@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="6dp">
+
+    <TextView
+        android:id="@+id/sunday_switch_label"
+        style="@style/TextAppearance.BarSort.ToolbarSwitchText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="@string/sunday_switch_label" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/par_day_switch"
+        style="@style/Widget.BarSort.MaterialSwitch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minWidth="0dp"
+        android:minHeight="0dp" />
+
+    <TextView
+        android:id="@+id/wednesday_switch_label"
+        style="@style/TextAppearance.BarSort.ToolbarSwitchText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="@string/wednesday_switch_label" />
+
+</LinearLayout>

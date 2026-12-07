@@ -7,10 +7,11 @@ import androidx.room.PrimaryKey;
 
 @Entity
 public class InventoryItem {
+    // For other ints and doubles (other than the PK), use wrapper classes instead
+    // This allows NULL values to be passed into SQLite/the Room database
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name="id")
     private int itemId;
-
     @NonNull
     @ColumnInfo(name="name")
     private String itemName;
@@ -20,54 +21,54 @@ public class InventoryItem {
     private String itemDistributor;
     @ColumnInfo(name="location")
     private String itemLocation;
-    @ColumnInfo(name="unit")
-    private String itemUnit;
     @ColumnInfo(name="caseSize")
-    private int itemCaseSize;
+    private Integer itemCaseSize;
+    @ColumnInfo(name="caseSizeUnit")
+    private String itemCaseUnit;
     @ColumnInfo(name="currentCount")
-    private double itemCurrentCount;
-    @ColumnInfo(name="parSunday")
-    private double itemParSunday;
-    @ColumnInfo(name="parWednesday")
-    private double itemParWednesday;
+    private Double itemCurrentCount;
     @ColumnInfo(name="parUnit")
     private String itemParUnit;
+    @ColumnInfo(name="parSunday")
+    private Double itemParSunday;
+    @ColumnInfo(name="parWednesday")
+    private Double itemParWednesday;
     @ColumnInfo(name="inCocktail")
     private boolean itemInCocktail;
     @ColumnInfo(name="description")
     private String itemDescription;
-    @ColumnInfo(name="image")
-    private String itemImage;
+    @ColumnInfo(name="imagePath")
+    private String itemImagePath;
 
     public InventoryItem(
             String itemName,
             String itemCategory,
             String itemDistributor,
             String itemLocation,
-            String itemUnit,
-            int itemCaseSize,
-            double itemParSunday,
-            double itemParWednesday,
+            Integer itemCaseSize,
+            String itemCaseUnit,
+            Double itemCurrentCount,
             String itemParUnit,
-            double itemCurrentCount,
-            boolean itemInCocktail,
+            Double itemParSunday,
+            Double itemParWednesday,
             String itemDescription,
-            String itemImage
+            boolean itemInCocktail,
+            String itemImagePath
     ){
         this.itemId = 0;    // Auto generated, first will actually be 1
         this.itemName = itemName;
         this.itemCategory = itemCategory;
         this.itemDistributor = itemDistributor;
         this.itemLocation = itemLocation;
-        this.itemUnit = itemUnit;
         this.itemCaseSize = itemCaseSize;
+        this.itemCaseUnit = itemCaseUnit;
         this.itemCurrentCount = itemCurrentCount;
+        this.itemParUnit = itemParUnit;
         this.itemParSunday = itemParSunday;
         this.itemParWednesday = itemParWednesday;
-        this.itemParUnit = itemParUnit;
-        this.itemInCocktail = itemInCocktail;
         this.itemDescription = itemDescription;
-        this.itemImage = itemImage;
+        this.itemInCocktail = itemInCocktail;
+        this.itemImagePath = itemImagePath;
     }
 
     public int getItemId() { return itemId; }
@@ -85,32 +86,32 @@ public class InventoryItem {
     public String getItemLocation() { return itemLocation; }
     public void setItemLocation(String itemLocation) { this.itemLocation = itemLocation; }
 
-    public String getItemUnit() { return itemUnit; }
-    public void setItemUnit(String itemUnit) { this.itemUnit = itemUnit; }
+    public Integer getItemCaseSize() { return itemCaseSize; }
+    public void setItemCaseSize(Integer itemCaseSize) { this.itemCaseSize = itemCaseSize; }
 
-    public int getItemCaseSize() { return itemCaseSize; }
-    public void setItemCaseSize(int itemCaseSize) { this.itemCaseSize = itemCaseSize; }
+    public String getItemCaseUnit() { return itemCaseUnit; }
+    public void setItemCaseUnit(String itemCaseUnit) { this.itemCaseUnit = itemCaseUnit; }
 
-    public double getItemCurrentCount() { return itemCurrentCount; }
-    public void setItemCurrentCount(double itemCurrentCount) { this.itemCurrentCount = itemCurrentCount; }
-
-    public double getItemParSunday() { return itemParSunday; }
-    public void setItemParSunday(double itemParSunday) { this.itemParSunday = itemParSunday; }
-
-    public double getItemParWednesday() { return itemParWednesday; }
-    public void setItemParWednesday(double itemParWednesday) { this.itemParWednesday = itemParWednesday; }
+    public Double getItemCurrentCount() { return itemCurrentCount; }
+    public void setItemCurrentCount(Double itemCurrentCount) { this.itemCurrentCount = itemCurrentCount; }
 
     public String getItemParUnit() { return itemParUnit; }
     public void setItemParUnit(String itemParUnit) { this.itemParUnit = itemParUnit; }
 
-    public boolean isItemInCocktail() { return itemInCocktail; }
-    public void setItemInCocktail(boolean itemInCocktail) { this.itemInCocktail = itemInCocktail; }
+    public Double getItemParSunday() { return itemParSunday; }
+    public void setItemParSunday(Double itemParSunday) { this.itemParSunday = itemParSunday; }
 
-    public String getItemImage() { return itemImage; }
-    public void setItemImage(String itemImage) { this.itemImage = itemImage; }
+    public Double getItemParWednesday() { return itemParWednesday; }
+    public void setItemParWednesday(Double itemParWednesday) { this.itemParWednesday = itemParWednesday; }
 
     public String getItemDescription() { return itemDescription; }
     public void setItemDescription(String itemDescription) { this.itemDescription = itemDescription; }
+
+    public boolean getItemInCocktail() { return itemInCocktail; }
+    public void setItemInCocktail(boolean itemInCocktail) { this.itemInCocktail = itemInCocktail; }
+
+    public String getItemImagePath() { return itemImagePath; }
+    public void setItemImagePath(String itemImagePath) { this.itemImagePath = itemImagePath; }
 
     public boolean mustReorder(boolean isWednesday) {
         return itemCurrentCount < getPar(isWednesday);
@@ -129,14 +130,14 @@ public class InventoryItem {
                 ", itemCategory=' " + itemCategory + "\n'" +
                 ", itemDistributor=' " + itemDistributor + "\n'" +
                 ", itemLocation=' " + itemLocation + "\n'" +
-                ", itemUnit =' " + itemUnit + "\n'" +
                 ", itemCaseSize =' " + itemCaseSize + "\n'" +
+                ", itemCaseUnit =' " + itemCaseUnit + "\n'" +
                 ", itemCurrentCount =' " + itemCurrentCount + "\n'" +
+                ", itemParUnit =' " + itemParUnit + "\n'" +
                 ", itemParSunday =' " + itemParSunday + "\n'" +
                 ", itemParWednesday =' " + itemParWednesday + "\n'" +
-                ", itemParUnit =' " + itemParUnit + "\n'" +
                 ", itemInCocktail =' " + itemInCocktail + "\n'" +
                 ", itemDescription =' " + itemDescription + "\n'" +
-                ", itemImage =' " + itemImage + "\n'}";
+                ", itemImage =' " + itemImagePath + "\n'}";
     }
 }

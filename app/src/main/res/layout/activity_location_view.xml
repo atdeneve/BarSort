@@ -12,7 +12,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/theme_taupe"
-        android:fitsSystemWindows="true">
+        android:fitsSystemWindows="true"
+        app:liftOnScrollColor="@color/theme_taupe">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/location_toolbar"
@@ -23,6 +24,15 @@
             app:title="@string/main_menu_title"
             app:titleTextAppearance="@style/Theme.BarSort.ToolbarTitle"
             app:titleTextColor="@color/theme_brown" />
+
+        <include
+            android:id="@+id/location_toolbar_switch"
+            layout="@layout/par_day_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:layout_marginStart="@dimen/toolbar_switch_margin"
+            android:layout_marginBottom="@dimen/toolbar_switch_margin" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

@@ -39,6 +39,7 @@ android {
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation(libs.cardview)
     implementation(libs.constraintlayout)
     implementation(libs.coordinatorlayout)
     implementation(libs.material)
@@ -49,4 +50,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
     annotationProcessor(libs.room.compiler)
+    implementation ("com.github.yalantis:ucrop:2.2.11")
 }
